@@ -1,0 +1,130 @@
+﻿<Page x:Class="BorisinObuv.AddEditPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BorisinObuv"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AddEditPage">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="300"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <!-- Артикул товара -->
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2">
+            <TextBlock Text="Артикул" Width="150" FontSize="16" Height="25"></TextBlock>
+            <TextBox Name="Articul_Product" Width="150" FontSize="16" Height="25" 
+                     Text="{Binding Product_Article, Mode=TwoWay}"></TextBox>
+        </StackPanel>
+
+        <!-- Название товара -->
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2">
+            <TextBlock Text="Название" Width="150" FontSize="16" Height="25"></TextBlock>
+            <TextBox Name="Name_Product" Width="150" FontSize="16" Height="25" 
+                     Text="{Binding Name_Product, Mode=TwoWay}"></TextBox>
+        </StackPanel>
+
+        <!-- Единица измерения -->
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="2">
+            <TextBlock Text="Единица измерения" Width="150" FontSize="16" Height="25"></TextBlock>
+            <TextBox Name="Unit_Product" Width="150" FontSize="16" Height="25" 
+                     Text="{Binding Unit}"></TextBox>
+        </StackPanel>
+
+        <!-- Цена -->
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="2">
+            <TextBlock Text="Цена" Width="150" FontSize="16" Height="25"></TextBlock>
+            <TextBox Name="Cost_Product" Width="150" FontSize="16" Height="25" 
+                     Text="{Binding Cost}"></TextBox>
+        </StackPanel>
+
+        <!-- Поставщик -->
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="2">
+            <TextBlock Text="Поставщик" Width="150" FontSize="16" Height="25"></TextBlock>
+            <ComboBox Name="Importer_Product" Width="150" FontSize="16" Height="25"
+                      Text="{Binding Importer}" > 
+                <ComboBoxItem>Kari</ComboBoxItem>
+                <ComboBoxItem>Обувь для вас</ComboBoxItem>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Производитель -->
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Grid.Column="0" Grid.Row="5" Grid.ColumnSpan="2">
+            <TextBlock Text="Производитель" Width="150" FontSize="16" Height="25"></TextBlock>
+            <ComboBox Name="Manufacturer_Product" Width="150" FontSize="16" Height="25"
+                      Text="{Binding Manufacturer}" >
+                <ComboBoxItem>Kari</ComboBoxItem>
+                <ComboBoxItem>Marco Tozzi</ComboBoxItem>
+                <ComboBoxItem>Poc</ComboBoxItem>
+                <ComboBoxItem>Rieker</ComboBoxItem>
+                <ComboBoxItem>Alessio Nesca</ComboBoxItem>
+                <ComboBoxItem>CROSBY</ComboBoxItem>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Категория -->
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Grid.Column="0" Grid.Row="6" Grid.ColumnSpan="2">
+            <TextBlock Text="Категория" Width="150" FontSize="16" Height="25"></TextBlock>
+            <ComboBox Name="Category_Product" Width="150" FontSize="16" Height="25"
+                       Text="{Binding Category}">
+                <ComboBoxItem>Мужская обувь</ComboBoxItem>
+                <ComboBoxItem>Женская обувь</ComboBoxItem>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Скидка -->
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Grid.Column="0" Grid.Row="7" Grid.ColumnSpan="2">
+            <TextBlock Text="Скидка" Width="150" FontSize="16" Height="25"></TextBlock>
+            <TextBox Name="Discount_Product" Width="150" FontSize="16" Height="25" 
+                     Text="{Binding Discount}"></TextBox>
+        </StackPanel>
+
+        <!-- Количество -->
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Grid.Column="0" Grid.Row="8" Grid.ColumnSpan="2">
+            <TextBlock Text="Количество" Width="150" FontSize="16" Height="25"></TextBlock>
+            <TextBox Name="Quantity_Product" Width="150" FontSize="16" Height="25" 
+                     Text="{Binding Quantity, Mode=TwoWay}"></TextBox>
+        </StackPanel>
+
+        <!-- Описание -->
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" Grid.Column="0" Grid.Row="9" Grid.ColumnSpan="2">
+            <TextBlock Text="Описание" Width="150" FontSize="16" Height="25"></TextBlock>
+            <TextBox Name="Description_Product" Width="150" FontSize="16" Height="25" 
+                     Text="{Binding Description, Mode=TwoWay}"></TextBox>
+        </StackPanel>
+
+        <!-- Изображение товара -->
+        <Image Name="ImageCurrent" Grid.Column="2" Width="300" Grid.Row="0" Grid.RowSpan="10" Stretch="Uniform"
+               Source="{Binding ProductPhoto}">
+        </Image>
+
+        <!-- Кнопка изменения фото -->
+        <Button Name="ChangeButton" Click="ChangeButton_Click" Content="Изменить фото" Width="214" Height="30"  
+                Grid.Column="2" Grid.Row="10"></Button>
+
+        <!-- Кнопка сохранения -->
+        <Button Grid.ColumnSpan="3" Width="214" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" 
+                Name="SaveButton" Click="SaveButton_Click" Content="Сохранить" Grid.Row="11"></Button>
+
+    </Grid>
+</Page>

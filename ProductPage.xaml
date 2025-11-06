@@ -1,0 +1,107 @@
+﻿<Page x:Class="BorisinObuv.ProductPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BorisinObuv"
+      mc:Ignorable="d"  
+      d:DesignHeight="450" d:DesignWidth="1000" FontFamily="Times New Roman"
+      Title="ProductPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="75"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+
+            </Grid.ColumnDefinitions>
+            <Button Name="zakaz" Click="zakaz_Click" Width="100" Grid.Column="4" Content="Заказы" Visibility="Hidden"></Button>
+            <WrapPanel Grid.Column="0" Orientation="Vertical">
+                <TextBlock Name="ima" FontSize="15"></TextBlock>
+                <TextBlock Name="role" FontSize="15"></TextBlock>
+                <TextBlock Name="Count" FontSize="15" ></TextBlock>
+            </WrapPanel>
+            <WrapPanel Name="PoiskPanel" Orientation="Vertical" Grid.Column="1" Margin="5" Visibility="Hidden">
+                <TextBlock Text="поиск по наименованию" FontSize="15"></TextBlock>
+                <TextBox Name="PoiskPoNaim" FontSize="15" TextChanged="PoiskPoNaim_TextChanged"></TextBox>
+            </WrapPanel>
+            <WrapPanel Name="SortPanel" Orientation="Vertical" Visibility="Hidden" Grid.Column="2" Margin="5">
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <RadioButton GroupName="Sort" Name="Vozrast" Checked="Vozrast_Checked"></RadioButton>
+                    <TextBlock FontSize="15" Text="по возрастанию стоимости"></TextBlock>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <RadioButton GroupName="Sort" Name="Ubiv" Checked="Ubiv_Checked" ></RadioButton>
+                    <TextBlock FontSize="15" Text="по убыванию стоимости"></TextBlock>
+                </StackPanel>
+            </WrapPanel>
+            <WrapPanel Name="FilterPanel" Grid.Column="3" Visibility="Hidden" Margin="5" Orientation="Vertical">
+                <TextBlock FontSize="15" Text="фильтрация по скидке"></TextBlock>
+                <ComboBox FontSize="15" Name="FiltrSkidka" Width="140" SelectionChanged="FiltrSkidka_SelectionChanged">
+                    <TextBlock>все записи</TextBlock>
+                    <TextBlock>0-9,99%</TextBlock>
+                    <TextBlock>10-14,99%</TextBlock>
+                    <TextBlock>15 и более</TextBlock>
+                </ComboBox>
+            </WrapPanel>
+        <StackPanel Orientation="Vertical" Name="Button"  Visibility="Hidden" Grid.Column="5" HorizontalAlignment="Right" >
+            <Button Name="Add" Click="Add_Click"  Content="Добавить"></Button>
+            <Button Name="Edit" Click="Edit_Click"  Content="Изменить" ></Button>
+        </StackPanel>
+        <ListView Name="ProductListView" Grid.Row="1" SelectionChanged="ProductListView_SelectionChanged" >
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Background="{Binding FonStyle}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"></ColumnDefinition>
+                            <ColumnDefinition Width="550"></ColumnDefinition>
+                            <ColumnDefinition Width="250"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto"></RowDefinition>
+                            <RowDefinition Height="auto"></RowDefinition>
+                            <RowDefinition Height="auto"></RowDefinition>
+                            <RowDefinition Height="auto"></RowDefinition>
+                            <RowDefinition Height="auto"></RowDefinition>
+                            <RowDefinition Height="auto"></RowDefinition>
+                            <RowDefinition Height="auto"></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <Image Grid.Column="0" Grid.RowSpan="7">
+                            <Image.Source>
+                                <Binding Path="ProductPhoto">
+                                    <Binding.TargetNullValue>
+                                        <ImageSource>
+                                            Res/picture.png
+                                        </ImageSource>
+                                    </Binding.TargetNullValue>
+                                </Binding>
+                            </Image.Source>
+                        </Image>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Grid.Row="0">
+                            <TextBlock Text="{Binding Category}" FontSize="20"></TextBlock>
+                            <TextBlock Text="{Binding Name_Product, StringFormat= | {0}}" FontSize="20"></TextBlock>
+                        </StackPanel>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Description, StringFormat= Описание товара: {0}}" FontSize="12"></TextBlock>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Manufacturer, StringFormat= Производитель: {0}}" FontSize="12"></TextBlock>
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Importer, StringFormat= Поставщик: {0}}" FontSize="12"></TextBlock>
+                        <StackPanel Orientation="Horizontal" Grid.Row="4" Grid.Column="1">
+                            <TextBlock Text="{Binding OldCost}" Foreground="Red" FontSize="12" TextDecorations="Strikethrough" Margin="5"></TextBlock>
+                            <TextBlock Text="{Binding NewCost}" FontSize="12" Margin="5"></TextBlock>
+                        </StackPanel>
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding Unit, StringFormat= Единица измерения: {0}}" FontSize="12"></TextBlock>
+                        <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding Quantity, StringFormat= Количество на складе: {0}}" FontSize="12"></TextBlock>
+                        <TextBlock Grid.Column="2" Grid.RowSpan="7" Text="{Binding Discount, StringFormat= Действующая скидка: {0}}" FontSize="20"></TextBlock>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>
